@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สวัสดีปีใหม่ ๒๕๗๐ | ครอบครัวที่รัก</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="main-container">
+        
+        <!-- รูปภาพกางแขนวางไว้ด้านบนสุดของการ์ด (เปลี่ยนชื่อไฟล์ให้ตรงกับของคุณ) -->
+        <img src="cool.png" alt="สวัสดีปีใหม่ครอบครัว" class="presenter-top-img">
+
+        <div class="card">
+            <div class="subtitle">Happy New Year</div>
+            <div class="year">2027</div>
+            <div class="thai-year">สวัสดีปีใหม่ พ.ศ. ๒๕๗๐</div>
+            
+            <div class="message" id="wish-text">
+                <p><strong>เนื่องในโอกาสวาระดิถีขึ้นปีใหม่</strong></p>
+                <p>ขออาราธนาคุณพระศรีรัตนตรัย และสิ่งศักดิ์สิทธิ์ทั้งหลาย โปรดดลบันดาลประทานพรให้คุณพ่อ คุณแม่ และทุกคนในครอบครัว</p>
+                <p>มีสุขภาพพลานามัยที่สมบูรณ์แข็งแรง อายุยืนยาว ปราศจากโรคภัยไข้เจ็บ การงานราบรื่น เงินทองไหลมาเทมา</p>
+                <p>ขอให้บ้านของเรามีแต่ความรัก ความอบอุ่น รอยยิ้ม และความสุขแบบนี้ตลอดปี ๒๕๗๐ และตลอดไปครับ</p>
+            </div>
+
+            <div class="sender" id="sender-name">ด้วยรักและเคารพจาก พี่พี</div>
+
+            <button class="btn-firework" onclick="launchManualFirework()">จุดพลุฉลองปีใหม่ 🎆</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

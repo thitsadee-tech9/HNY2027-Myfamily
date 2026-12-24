@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: radial-gradient(circle at center, #3a0d16 0%, #120407 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto; /* ให้เลื่อนขึ้นลงได้หากหน้าจอแนวตั้งไม่พอ */
+    padding: 30px 0;
+    position: relative;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.main-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column; /* จัดเรียงรูปภาพไว้ด้านบนของการ์ด */
+    align-items: center;
+    justify-content: center;
+    max-width: 650px;
+    width: 92%;
+}
+
+/* ตกแต่งรูปกางแขนให้วางซ้อนขอบบนของการ์ดอย่างเนียนตา */
+.presenter-top-img {
+    width: 340px;
+    max-width: 95%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
+    margin-bottom: -18px; /* ขยับขอบล่างของรูปให้แนบชิดกับขอบบนของการ์ด */
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 24px;
+    padding: 40px 35px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #ffd700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.year {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(45deg, #ffd700, #fff8dc, #ffae00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+    margin-bottom: 5px;
+}
+
+.thai-year {
+    font-size: 1.25rem;
+    color: #ffe4b5;
+    margin-bottom: 25px;
+}
+
+.message {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: #ffffff;
+    margin-bottom: 30px;
+    font-weight: 300;
+    text-wrap: balance;
+}
+
+.message p {
+    margin-bottom: 14px;
+}
+
+.message p:last-child {
+    margin-bottom: 0;
+}
+
+.sender {
+    font-size: 1rem;
+    color: #ffd700;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.btn-firework {
+    background: linear-gradient(45deg, #ffae00, #ffd700);
+    color: #3a0d16;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Prompt', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn-firework:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+}
+
+.btn-firework:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 0;
+    }
+    .presenter-top-img {
+        width: 280px;
+        margin-bottom: -14px;
+    }
+    .year { 
+        font-size: 3.4rem; 
+    }
+    .card { 
+        padding: 30px 20px; 
+    }
+    .message {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+}
